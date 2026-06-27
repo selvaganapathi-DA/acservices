@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pages/ads/
+Disallow: /thank-you.html
+
+Sitemap: https://ragulrajacoolingsystems.com/sitemap.xml

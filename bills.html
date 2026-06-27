@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Billing System | Ragul Raja Cooling Systems</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- jsPDF & jsPDF-AutoTable Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Emergency Banner -->
+  <div class="emergency-banner">
+    <div class="container">
+      <p>
+        <span class="pulse-dot"></span>
+        <strong>Emergency AC Repair Available 24/7</strong> — Same Day Service in Dharmapuri!
+        <a href="tel:+919361326336">Call Now: +91 93613 26336</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg nav-light-theme" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="logo-text"><i class="fa-solid fa-snowflake text-accent"></i> Ragul <span>Raja</span></span>
+        <span class="logo-sub">Cooling Systems · Dharmapuri</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle" href="#" data-bs-toggle="dropdown">Services</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pages/services/ac-installation.html"><i
+                    class="fa-solid fa-plug text-primary me-2"></i>AC Installation</a></li>
+              <li><a class="dropdown-item" href="pages/services/ac-repair.html"><i
+                    class="fa-solid fa-screwdriver-wrench text-primary me-2"></i>AC Repair</a></li>
+              <li><a class="dropdown-item" href="pages/services/ac-maintenance.html"><i
+                    class="fa-solid fa-gear text-primary me-2"></i>AC Maintenance</a></li>
+              <li><a class="dropdown-item" href="pages/services/ac-gas-filling.html"><i
+                    class="fa-solid fa-droplet text-primary me-2"></i>AC Gas Filling</a></li>
+              <li><a class="dropdown-item" href="pages/services/ac-amc.html"><i
+                    class="fa-solid fa-shield text-primary me-2"></i>AMC Services</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="pages/services/refrigerator-repair.html"><i
+                    class="fa-solid fa-box text-primary me-2"></i>Refrigerator Repair</a></li>
+              <li><a class="dropdown-item" href="pages/services/washing-machine-repair.html"><i
+                    class="fa-solid fa-rotate text-primary me-2"></i>Washing Machine Repair</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="amc.html">AMC Plans</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="contact.html">Contact</a></li>
+        </ul>
+        <a href="tel:+919361326336" class="btn btn-nav-call nav-link-custom ms-2">
+          <i class="fa-solid fa-phone-flip"></i> 93613 26336
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Billing Dashboard Wrapper -->
+  <main class="billing-dashboard">
+    <div class="container-fluid px-lg-5">
+
+      <!-- Top Title / Toggles Bar -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3 d-print-none">
+        <div>
+          <h1 class="h3 mb-0 text-dark" style="font-family: var(--font-head); font-weight: 800;">Billing & Invoicing
+            System</h1>
+          <p class="text-muted mb-0">Generate, save, export and share professional customer invoices</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary" id="toggleDarkModeBtn">
+            <i class="fa-solid fa-moon me-2"></i> Dark Mode
+          </button>
+          <button class="btn btn-success" id="exportExcelBtn">
+            <i class="fa-solid fa-file-excel me-2"></i> Export Invoices
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Columns Grid -->
+      <div class="dashboard-grid">
+
+        <!-- LEFT: Billing Form Card -->
+        <div class="dashboard-card shadow-sm d-print-none">
+          <div class="dashboard-title">
+            <span><i class="fa-solid fa-file-invoice text-primary me-2"></i>Invoice Details Form</span>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="resetFormBtn">
+              <i class="fa-solid fa-rotate-left me-1"></i> Reset Form
+            </button>
+          </div>
+
+          <form id="billingForm">
+            <!-- Part 1: Customer Information -->
+            <h5 class="border-bottom pb-2 mb-3 text-primary"><i class="fa-solid fa-user me-2"></i>Customer Information
+            </h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label font-weight-bold">Customer Name</label>
+                <input type="text" id="custName" class="form-control" placeholder="Enter customer name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Mobile Number</label>
+                <input type="tel" id="custMobile" class="form-control" placeholder="10-digit mobile number"
+                  pattern="[0-9]{10}" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Address</label>
+                <textarea id="custAddress" class="form-control" rows="2" placeholder="Customer billing address"
+                  required></textarea>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Invoice Number</label>
+                <input type="text" id="invoiceNum" class="form-control bg-light" readonly>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Invoice Date</label>
+                <input type="date" id="invoiceDate" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Technician Name</label>
+                <input type="text" id="techName" class="form-control" placeholder="Technician Name" required>
+              </div>
+            </div>
+
+            <!-- Part 2: Service Details -->
+            <h5 class="border-bottom pb-2 mb-3 text-primary"><i class="fa-solid fa-screwdriver-wrench me-2"></i>Service
+              Details</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label">Service Type</label>
+                <select id="serviceType" class="form-select">
+                  <option value="AC Installation">AC Installation</option>
+                  <option value="AC Repair" selected>AC Repair</option>
+                  <option value="AC Maintenance">AC Maintenance</option>
+                  <option value="AC Gas Filling">AC Gas Filling</option>
+                  <option value="AMC Services">AMC Services</option>
+                  <option value="Refrigerator Repair">Refrigerator Repair</option>
+                  <option value="Washing Machine Repair">Washing Machine Repair</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">AC Type</label>
+                <select id="acType" class="form-select">
+                  <option value="Split AC" selected>Split AC</option>
+                  <option value="Window AC">Window AC</option>
+                  <option value="Cassette AC">Cassette AC</option>
+                  <option value="Tower AC">Tower AC</option>
+                  <option value="Refrigerator">Refrigerator</option>
+                  <option value="Washing Machine">Washing Machine</option>
+                  <option value="N/A">N/A</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Number of Units</label>
+                <input type="number" id="acUnits" class="form-control" value="1" min="1">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Service Description</label>
+                <textarea id="serviceDesc" class="form-control" rows="2"
+                  placeholder="Brief service description..."></textarea>
+              </div>
+            </div>
+
+            <!-- Service Charges Sub-Inputs -->
+            <h6 class="text-secondary mb-2"><i class="fa-solid fa-indian-rupee-sign me-1"></i>Service Charges (₹)</h6>
+            <div class="row g-2 mb-4">
+              <div class="col-sm-3 col-6">
+                <label class="small text-muted">Maintenance</label>
+                <input type="number" id="chargeMaintenance" class="form-control charge-input" value="0" min="0">
+              </div>
+              <div class="col-sm-3 col-6">
+                <label class="small text-muted">Gas Filling</label>
+                <input type="number" id="chargeGas" class="form-control charge-input" value="0" min="0">
+              </div>
+              <div class="col-sm-3 col-6">
+                <label class="small text-muted">Installation</label>
+                <input type="number" id="chargeInstallation" class="form-control charge-input" value="0" min="0">
+              </div>
+              <div class="col-sm-3 col-6">
+                <label class="small text-muted">Repair / Visit</label>
+                <input type="number" id="chargeRepair" class="form-control charge-input" value="0" min="0">
+              </div>
+            </div>
+
+            <!-- Part 3: Replacement Items & Spare Parts -->
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+              <h5 class="text-primary mb-0"><i class="fa-solid fa-cubes me-2"></i>Spare Parts & Replacements</h5>
+              <button type="button" class="btn btn-sm btn-primary" id="addPartBtn">
+                <i class="fa-solid fa-plus me-1"></i> Add Part
+              </button>
+            </div>
+
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-striped parts-table text-center" id="partsTable">
+                <thead>
+                  <tr>
+                    <th style="min-width: 180px;">Item Name</th>
+                    <th>Brand</th>
+                    <th>Model No.</th>
+                    <th style="width: 80px;">Qty</th>
+                    <th style="width: 90px;">Unit</th>
+                    <th style="width: 110px;">Unit Price (₹)</th>
+                    <th style="width: 110px;">Total (₹)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="partsTableBody">
+                  <!-- Dynamic rows go here -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Autocomplete list for parts -->
+            <datalist id="partsDatalist">
+              <option value="Capacitor"></option>
+              <option value="Fan Motor"></option>
+              <option value="Compressor"></option>
+              <option value="Contactor"></option>
+              <option value="Relay"></option>
+              <option value="Thermostat"></option>
+              <option value="PCB Board"></option>
+              <option value="AC Remote"></option>
+              <option value="Copper Pipe"></option>
+              <option value="Drain Pipe"></option>
+              <option value="Refrigerant Gas"></option>
+              <option value="Air Filter"></option>
+              <option value="Blower Motor"></option>
+              <option value="Swing Motor"></option>
+              <option value="Sensor"></option>
+              <option value="Condenser Coil"></option>
+              <option value="Evaporator Coil"></option>
+              <option value="Transformer"></option>
+              <option value="Wiring Kit"></option>
+              <option value="Insulation Tape"></option>
+              <option value="Outdoor Fan Blade"></option>
+              <option value="Indoor Fan Blade"></option>
+            </datalist>
+
+            <!-- Part 4: Invoice Calculations Form Fields -->
+            <h5 class="border-bottom pb-2 mb-3 text-primary"><i class="fa-solid fa-calculator me-2"></i>Summary &
+              Payment</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-3 col-6">
+                <label class="form-label">Subtotal (₹)</label>
+                <input type="number" id="subtotalVal" class="form-control bg-light" readonly value="0">
+              </div>
+              <div class="col-md-3 col-6">
+                <label class="form-label text-primary font-weight-bold">Grand Total (₹)</label>
+                <input type="number" id="grandTotalVal" class="form-control bg-light text-primary font-weight-bold"
+                  readonly value="0">
+              </div>
+              <div class="col-md-3 col-6">
+                <label class="form-label text-success font-weight-bold">Advance Paid (₹)</label>
+                <input type="number" id="advancePaidVal" class="form-control text-success font-weight-bold" value="0" min="0">
+              </div>
+              <div class="col-md-3 col-6">
+                <label class="form-label text-danger font-weight-bold">Balance Payment (₹)</label>
+                <input type="number" id="balancePaymentVal" class="form-control bg-light text-danger font-weight-bold" readonly value="0">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Amount in Words</label>
+                <input type="text" id="wordsVal" class="form-control bg-light" readonly placeholder="Rupees Zero Only">
+              </div>
+            </div>
+
+            <!-- Forms Action Block -->
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="submit" class="btn btn-success flex-grow-1 py-2">
+                <i class="fa-solid fa-floppy-disk me-2"></i>Save & Generate Invoice
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT: Live Printable Invoice Preview Card -->
+        <div class="dashboard-card shadow-sm invoice-container d-flex flex-column gap-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 w-100 mb-2 d-print-none">
+            <span class="h5 mb-0 text-dark"><i class="fa-solid fa-eye text-primary me-2"></i>Invoice Live Preview</span>
+            <div class="d-flex gap-1">
+              <button type="button" class="btn btn-sm btn-danger" id="downloadPdfBtn" disabled>
+                <i class="fa-solid fa-file-pdf"></i> Download PDF
+              </button>
+              <button type="button" class="btn btn-sm btn-dark" id="printInvoiceBtn" disabled>
+                <i class="fa-solid fa-print"></i> Print
+              </button>
+              <button type="button" class="btn btn-sm btn-success" id="whatsappShareBtn" disabled>
+                <i class="fa-brands fa-whatsapp"></i> Share
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable Sheet -->
+          <div class="invoice-sheet" id="invoicePreview">
+            <!-- Sheet Header -->
+            <div class="invoice-header d-flex justify-content-between align-items-center">
+              <div>
+                <div class="invoice-logo-title">
+                  <i class="fa-solid fa-snowflake text-accent"></i> Ragul <span>Raja</span>
+                </div>
+                <div class="small font-weight-bold text-uppercase" style="letter-spacing: 1px;">Cooling Systems</div>
+              </div>
+              <div class="invoice-title-badge">INVOICE</div>
+            </div>
+
+            <!-- Details Section -->
+            <div class="invoice-details-grid">
+              <div>
+                <div class="invoice-section-title">Invoice Details</div>
+                <table class="w-100 small">
+                  <tr>
+                    <td class="text-muted" style="width: 100px;">Invoice No:</td>
+                    <td class="font-weight-bold" id="prevInvoiceNo">—</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Date:</td>
+                    <td id="prevInvoiceDate">—</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Service Type:</td>
+                    <td id="prevServiceType">—</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Technician:</td>
+                    <td id="prevTechnician">—</td>
+                  </tr>
+                </table>
+              </div>
+              <div>
+                <div class="invoice-section-title">Service Center</div>
+                <table class="w-100 small">
+                  <tr>
+                    <td class="font-weight-bold">Ragul Raja Cooling Systems</td>
+                  </tr>
+                  <tr>
+                    <td>Periyar Silai, Bazar Street</td>
+                  </tr>
+                  <tr>
+                    <td>Dharmapuri - 636701, Tamil Nadu</td>
+                  </tr>
+                  <tr>
+                    <td>Phone: +91 93613 26336</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <div class="invoice-details-grid">
+              <div class="col-12" style="grid-column: span 2;">
+                <div class="invoice-section-title">Billed To</div>
+                <table class="w-100 small">
+                  <tr>
+                    <td class="text-muted" style="width: 100px;">Customer:</td>
+                    <td class="font-weight-bold" id="prevCustName">—</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Mobile:</td>
+                    <td id="prevCustMobile">—</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Address:</td>
+                    <td id="prevCustAddress">—</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">AC Info:</td>
+                    <td><span id="prevAcUnits">0</span> x <span id="prevAcType">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Description:</td>
+                    <td id="prevServiceDesc">—</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- Itemized Table -->
+            <div class="invoice-section-title">Itemized Charges</div>
+            <table class="invoice-preview-table small">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Details (Brand/Model)</th>
+                  <th class="text-center" style="width: 60px;">Qty</th>
+                  <th class="text-end" style="width: 100px;">Rate (₹)</th>
+                  <th class="text-end" style="width: 120px;">Amount (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="previewTableBody">
+                <tr>
+                  <td colspan="5" class="text-center text-muted">No charges added yet. Save your invoice to load.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Amount in Words -->
+            <div class="amount-in-words-section mb-3 p-2 bg-light rounded small" style="border: 1px dashed #cbd5e0; font-size: 0.82rem;" id="prevAmountWords">
+              <strong>Amount in Words:</strong> <span class="text-uppercase" style="font-weight: 600;">Rupees Zero Only</span>
+            </div>
+
+            <!-- Summary & QR Section -->
+            <div class="invoice-summary-grid">
+              <!-- Left side: Google Review QR -->
+              <div>
+                <!-- QR Code Image -->
+                <div class="invoice-payment-qr" style="display: inline-block;">
+                  <span class="small font-weight-bold mb-1" style="font-size: 0.72rem; color: #0F4C81; display: block;">Review Us on Google</span>
+                  <img id="reviewQrImg" src="Images/QR.png" alt="Google Review QR" style="width: 90px; height: 90px; object-fit: contain;">
+                </div>
+              </div>
+
+              <!-- Right side: Calculation Breakdown -->
+              <div>
+                <table class="invoice-totals-table small">
+                  <tr>
+                    <td class="text-muted">Subtotal:</td>
+                    <td class="text-end" id="prevSubtotal">₹0.00</td>
+                  </tr>
+                  <tr class="grand-total-row">
+                    <td class="font-weight-bold">Grand Total:</td>
+                    <td class="text-end font-weight-bold" id="prevGrandTotal">₹0.00</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- Signatures -->
+            <div class="invoice-signature-section">
+              <div></div>
+              <div></div>
+              <div class="signature-box" style="position: relative;">
+                <!-- Official Company Stamp (SVG) -->
+                <div class="invoice-stamp-container" style="position: absolute; top: -65px; left: 50%; transform: translateX(-50%) rotate(-12deg); opacity: 0.7; pointer-events: none; z-index: 1;">
+                  <svg width="85" height="85" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="none" stroke="#0F4C81" stroke-width="2" />
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="#0F4C81" stroke-width="0.75" />
+                    <path id="topTextPath" d="M 15 50 A 35 35 0 0 1 85 50" fill="none" />
+                    <path id="bottomTextPath" d="M 85 50 A 35 35 0 0 1 15 50" fill="none" />
+                    <text font-family="Poppins, sans-serif" font-size="6.2" font-weight="800" fill="#0F4C81">
+                      <textPath href="#topTextPath" startOffset="50%" text-anchor="middle">RAGUL RAJA COOLING SYSTEMS</textPath>
+                    </text>
+                    <text font-family="Poppins, sans-serif" font-size="6.5" font-weight="800" fill="#0F4C81">
+                      <textPath href="#bottomTextPath" startOffset="50%" text-anchor="middle">DHARMAPURI</textPath>
+                    </text>
+                    <circle cx="50" cy="50" r="28" fill="none" stroke="#0F4C81" stroke-width="1.5" />
+                    <text x="50" y="47" font-family="Poppins, sans-serif" font-size="13" font-weight="900" fill="#0F4C81" text-anchor="middle">PAID</text>
+                    <text x="50" y="58" font-family="Poppins, sans-serif" font-size="5" font-weight="700" fill="#0F4C81" text-anchor="middle">DATE: —</text>
+                    <text x="23" y="52" font-family="Poppins, sans-serif" font-size="7" fill="#0F4C81" text-anchor="middle">★</text>
+                    <text x="77" y="52" font-family="Poppins, sans-serif" font-size="7" fill="#0F4C81" text-anchor="middle">★</text>
+                  </svg>
+                </div>
+                <div class="font-weight-bold text-dark text-truncate" style="max-width: 150px; margin: 0 auto; position: relative; z-index: 2;">—</div>
+                <div class="text-muted small" style="font-size: 0.72rem; font-weight: 500; position: relative; z-index: 2;">Authorized Signature</div>
+              </div>
+            </div>
+
+            <!-- Footer Message -->
+            <div class="invoice-footer-message">
+              Thank you for choosing Ragul Raja Cooling Systems! For support, contact us at +91 9361326336.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- History & Database Panel -->
+      <div class="history-section dashboard-card mt-5 shadow-sm d-print-none">
+        <h4 class="border-bottom pb-2 mb-3 text-dark font-weight-bold"><i
+            class="fa-solid fa-clock-rotate-left me-2 text-primary"></i>Invoice Search & History</h4>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6 col-12">
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input type="text" id="searchMobile" class="form-control"
+                placeholder="Search by customer mobile number...">
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered text-center align-middle" id="historyTable">
+            <thead>
+              <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Customer Name</th>
+                <th>Mobile</th>
+                <th>Service Type</th>
+                <th>Grand Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="7" class="text-center text-muted">No invoices found. Create one above to start history.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="logo-text"><i class="fa-solid fa-snowflake" style="color:var(--accent)"></i> Ragul
+              <span>Raja</span> Cooling Systems
+            </div>
+            <p>Your trusted partner for AC installation, repair, maintenance, and AMC services in Dharmapuri district
+              since 2012. Certified technicians, genuine parts, transparent pricing.</p>
+            <div class="footer-contact-item"><i class="fa-solid fa-phone-flip"></i><span>+91 93613 26336</span></div>
+            <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Near Periyar Silai, Bazzar
+                Street, Dharmapuri – 636701</span></div>
+            <div class="footer-contact-item"><i class="fa-solid fa-clock"></i><span>Mon–Sun: 8:00 AM – 9:00 PM</span>
+            </div>
+            <div class="social-links mt-3">
+              <a href="https://www.facebook.com/share/1DANc9nukW/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/acservicesdpi?igsh=b3Q2ZDhja21mZTkz" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://wa.me/919361326336" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+              <a href="tel:+919361326336" class="social-btn" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h5>AC Services</h5>
+          <ul class="footer-links">
+            <li><a href="pages/services/ac-installation.html">AC Installation</a></li>
+            <li><a href="pages/services/ac-repair.html">AC Repair</a></li>
+            <li><a href="pages/services/ac-maintenance.html">AC Maintenance</a></li>
+            <li><a href="pages/services/ac-gas-filling.html">AC Gas Filling</a></li>
+            <li><a href="pages/services/ac-amc.html">AMC Services</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h5>Other Services</h5>
+          <ul class="footer-links">
+            <li><a href="pages/services/refrigerator-repair.html">Refrigerator Repair</a></li>
+            <li><a href="pages/services/washing-machine-repair.html">Washing Machine Repair</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+            <li><a href="pages/legal/privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom mt-5">
+      <div class="container">
+        <p class="mb-0 text-center">&copy; 2026 Ragul Raja Cooling Systems. All Rights Reserved. | Dharmapuri, Tamil
+          Nadu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Contact Buttons -->
+  <a href="https://wa.me/919361326336" target="_blank" class="float-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="tel:+919361326336" class="float-call"><i class="fa-solid fa-phone-flip"></i></a>
+  <div class="mobile-cta-bar"><a href="tel:+919361326336" class="btn-mc btn-mc-call"><i
+        class="fa-solid fa-phone-flip"></i> Call</a><a href="https://wa.me/919361326336" target="_blank"
+      class="btn-mc btn-mc-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a href="book-service.html"
+      class="btn-mc btn-mc-book"><i class="fa-regular fa-calendar-check"></i> Book</a></div>
+
+  <!-- JS Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- billing system client JS logical flows -->
+  <script>
+    'use strict';
+
+    // Global variables
+    let partsList = [];
+    let invoices = JSON.parse(localStorage.getItem('rrcs_invoices')) || [];
+    let currentInvoice = null;
+
+    // Dom elements
+    const billingForm = document.getElementById('billingForm');
+    const custNameInput = document.getElementById('custName');
+    const custMobileInput = document.getElementById('custMobile');
+    const custAddressInput = document.getElementById('custAddress');
+    const invoiceNumInput = document.getElementById('invoiceNum');
+    const invoiceDateInput = document.getElementById('invoiceDate');
+    const techNameInput = document.getElementById('techName');
+
+    const serviceTypeSelect = document.getElementById('serviceType');
+    const acTypeSelect = document.getElementById('acType');
+    const acUnitsInput = document.getElementById('acUnits');
+    const serviceDescInput = document.getElementById('serviceDesc');
+
+    // Number to words helper function
+    function convertNumberToWords(amount) {
+      if (amount === 0) return 'Rupees Zero Only';
+
+      const singleDigits = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+      const doubleDigits = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+      const tensDigits = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+      const roundedAmount = Math.round(amount * 100) / 100;
+      const rupeesStr = String(Math.floor(roundedAmount));
+      const paise = Math.round((roundedAmount % 1) * 100);
+
+      function parseGroup(numStr) {
+        let n = parseInt(numStr, 10);
+        let str = "";
+        if (n >= 100) {
+          str += singleDigits[Math.floor(n / 100)] + " Hundred ";
+          n = n % 100;
+        }
+        if (n >= 10 && n < 20) {
+          str += doubleDigits[n - 10] + " ";
+        } else if (n >= 20) {
+          str += tensDigits[Math.floor(n / 10)] + " ";
+          if (n % 10 > 0) {
+            str += singleDigits[n % 10] + " ";
+          }
+        } else if (n > 0) {
+          str += singleDigits[n] + " ";
+        }
+        return str;
+      }
+
+      let rupees = parseInt(rupeesStr, 10);
+      let wordResult = "Rupees ";
+
+      if (rupees === 0) {
+        wordResult += "Zero ";
+      } else {
+        if (rupees >= 10000000) {
+          const crores = Math.floor(rupees / 10000000);
+          wordResult += parseGroup(String(crores)) + "Crore ";
+          rupees = rupees % 10000000;
+        }
+        if (rupees >= 100000) {
+          const lakhs = Math.floor(rupees / 100000);
+          wordResult += parseGroup(String(lakhs)) + "Lakh ";
+          rupees = rupees % 100000;
+        }
+        if (rupees >= 1000) {
+          const thousands = Math.floor(rupees / 1000);
+          wordResult += parseGroup(String(thousands)) + "Thousand ";
+          rupees = rupees % 1000;
+        }
+        if (rupees > 0) {
+          wordResult += parseGroup(String(rupees));
+        }
+      }
+
+      if (paise > 0) {
+        wordResult += "and " + parseGroup(String(paise)) + "Paise ";
+      }
+
+      wordResult += "Only";
+      return wordResult.replace(/\s+/g, ' ').trim();
+    }
+
+
+    // Service Charge Fields
+    const chargeMaintInput = document.getElementById('chargeMaintenance');
+    const chargeGasInput = document.getElementById('chargeGas');
+    const chargeInstInput = document.getElementById('chargeInstallation');
+    const chargeRepairInput = document.getElementById('chargeRepair');
+
+    // Parts elements
+    const partsTableBody = document.getElementById('partsTableBody');
+    const addPartBtn = document.getElementById('addPartBtn');
+
+    // Calculation Form fields
+    const subtotalField = document.getElementById('subtotalVal');
+    const grandTotalField = document.getElementById('grandTotalVal');
+    const advancePaidField = document.getElementById('advancePaidVal');
+    const balancePaymentField = document.getElementById('balancePaymentVal');
+    const wordsField = document.getElementById('wordsVal');
+
+    // Live Preview elements
+    const prevInvoiceNo = document.getElementById('prevInvoiceNo');
+    const prevInvoiceDate = document.getElementById('prevInvoiceDate');
+    const prevServiceType = document.getElementById('prevServiceType');
+    const prevTechnician = document.getElementById('prevTechnician');
+    const prevCustName = document.getElementById('prevCustName');
+    const prevCustMobile = document.getElementById('prevCustMobile');
+    const prevCustAddress = document.getElementById('prevCustAddress');
+    const prevAcUnits = document.getElementById('prevAcUnits');
+    const prevAcType = document.getElementById('prevAcType');
+    const prevServiceDesc = document.getElementById('prevServiceDesc');
+    const previewTableBody = document.getElementById('previewTableBody');
+
+    const prevSubtotal = document.getElementById('prevSubtotal');
+    const prevDiscount = document.getElementById('prevDiscount');
+    const prevGrandTotal = document.getElementById('prevGrandTotal');
+    const prevPaid = document.getElementById('prevPaid');
+
+    // Button controls
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+    const printInvoiceBtn = document.getElementById('printInvoiceBtn');
+    const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+    const toggleDarkModeBtn = document.getElementById('toggleDarkModeBtn');
+    const exportExcelBtn = document.getElementById('exportExcelBtn');
+    const searchMobileInput = document.getElementById('searchMobile');
+    const historyTableBody = document.getElementById('historyTableBody');
+
+    // Load initial configurations
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set today's date in forms
+      const today = new Date().toISOString().split('T')[0];
+      invoiceDateInput.value = today;
+
+      // Load UI settings
+      if (localStorage.getItem('rrcs_dark_mode') === 'true') {
+        document.body.classList.add('dark-mode');
+        toggleDarkModeBtn.innerHTML = '<i class="fa-solid fa-sun me-2"></i> Light Mode';
+      }
+
+      // Generate invoice number
+      generateInvoiceNumber();
+
+      // Load parts
+      addPartRow();
+
+      // Recalculate everything
+      calculateInvoice();
+
+      // Render invoice history
+      renderHistory();
+    });
+
+    // Dark/Light Mode toggle
+    toggleDarkModeBtn.addEventListener('click', () => {
+      const isDarkMode = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('rrcs_dark_mode', isDarkMode);
+      toggleDarkModeBtn.innerHTML = isDarkMode
+        ? '<i class="fa-solid fa-sun me-2"></i> Light Mode'
+        : '<i class="fa-solid fa-moon me-2"></i> Dark Mode';
+    });
+
+    // Auto Invoice Generation
+    function generateInvoiceNumber() {
+      const dateVal = invoiceDateInput.value.replace(/-/g, '');
+      const prefix = `RRCS-${dateVal}-`;
+
+      // Filter invoices from today
+      const todayInvoices = invoices.filter(inv => inv.number.startsWith(prefix));
+      let nextSuffix = 1;
+
+      if (todayInvoices.length > 0) {
+        // Find highest suffix
+        const suffixes = todayInvoices.map(inv => {
+          const parts = inv.number.split('-');
+          return parseInt(parts[parts.length - 1], 10);
+        });
+        nextSuffix = Math.max(...suffixes) + 1;
+      }
+
+      const formattedSuffix = String(nextSuffix).padStart(3, '0');
+      invoiceNumInput.value = prefix + formattedSuffix;
+    }
+
+    // Recalculate invoice number when date changes
+    invoiceDateInput.addEventListener('change', generateInvoiceNumber);
+
+    // Event listeners to trigger recalculation on form changes
+    [
+      custNameInput, custMobileInput, custAddressInput, techNameInput,
+      serviceTypeSelect, acTypeSelect, acUnitsInput, serviceDescInput,
+      chargeMaintInput, chargeGasInput, chargeInstInput, chargeRepairInput,
+      advancePaidField
+    ].forEach(el => {
+      if (el) {
+        el.addEventListener('input', () => {
+          calculateInvoice();
+        });
+      }
+    });
+
+    // Parts list control operations
+    addPartBtn.addEventListener('click', () => {
+      addPartRow();
+      calculateInvoice();
+    });
+
+    function addPartRow() {
+      const index = partsList.length;
+      partsList.push({
+        name: '', brand: '', model: '', qty: 1, unit: 'Nos', price: 0, total: 0
+      });
+
+      const row = document.createElement('tr');
+      row.id = `partRow-${index}`;
+      row.innerHTML = `
+        <td><input type="text" list="partsDatalist" class="form-control form-control-sm part-name" data-index="${index}" placeholder="e.g. Capacitor"></td>
+        <td><input type="text" class="form-control form-control-sm part-brand" data-index="${index}" placeholder="LG, Voltas..."></td>
+        <td><input type="text" class="form-control form-control-sm part-model" data-index="${index}" placeholder="Model No"></td>
+        <td><input type="number" class="form-control form-control-sm part-qty" data-index="${index}" value="1" min="1" style="width: 70px;"></td>
+        <td>
+          <select class="form-select form-select-sm part-unit" data-index="${index}">
+            <option value="Nos" selected>Nos</option>
+            <option value="Mtr">Mtr</option>
+            <option value="Kg">Kg</option>
+            <option value="Set">Set</option>
+            <option value="Roll">Roll</option>
+          </select>
+        </td>
+        <td><input type="number" class="form-control form-control-sm part-price" data-index="${index}" value="0" min="0" style="width: 100px;"></td>
+        <td><input type="number" class="form-control form-control-sm bg-light part-total" id="partTotal-${index}" readonly value="0" style="width: 100px;"></td>
+        <td>
+          <button type="button" class="btn btn-sm btn-outline-danger remove-row-btn" data-index="${index}">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </td>
+      `;
+      partsTableBody.appendChild(row);
+
+      // Event attachment
+      const rowElements = row.querySelectorAll('input, select');
+      rowElements.forEach(el => {
+        el.addEventListener('input', (e) => {
+          updatePartRowData(e.target);
+        });
+      });
+
+      row.querySelector('.remove-row-btn').addEventListener('click', (e) => {
+        removePartRow(parseInt(e.currentTarget.dataset.index, 10));
+      });
+    }
+
+    function removePartRow(index) {
+      partsList[index] = null;
+      document.getElementById(`partRow-${index}`).remove();
+      calculateInvoice();
+    }
+
+    function updatePartRowData(element) {
+      const idx = parseInt(element.dataset.index, 10);
+      const row = document.getElementById(`partRow-${idx}`);
+      if (!row) return;
+
+      const name = row.querySelector('.part-name').value;
+      const brand = row.querySelector('.part-brand').value;
+      const model = row.querySelector('.part-model').value;
+      const qty = parseInt(row.querySelector('.part-qty').value, 10) || 0;
+      const unit = row.querySelector('.part-unit').value;
+      const price = parseFloat(row.querySelector('.part-price').value) || 0;
+
+      const total = qty * price;
+      row.querySelector('.part-total').value = total.toFixed(2);
+
+      partsList[idx] = { name, brand, model, qty, unit, price, total };
+      calculateInvoice();
+    }
+
+    // Calculations function
+    function calculateInvoice() {
+      // 1. Service Charges
+      const maintVal = parseFloat(chargeMaintInput.value) || 0;
+      const gasVal = parseFloat(chargeGasInput.value) || 0;
+      const instVal = parseFloat(chargeInstInput.value) || 0;
+      const repairVal = parseFloat(chargeRepairInput.value) || 0;
+      const serviceChargesTotal = maintVal + gasVal + instVal + repairVal;
+
+      // 2. Parts total
+      let partsTotal = 0;
+      partsList.forEach(item => {
+        if (item) partsTotal += item.total;
+      });
+
+      // 3. Subtotal
+      const subtotal = serviceChargesTotal + partsTotal;
+      subtotalField.value = subtotal.toFixed(2);
+
+      // 4. Grand Total (no discount, grand total is subtotal)
+      const grandTotal = subtotal;
+      grandTotalField.value = grandTotal.toFixed(2);
+
+      // Advance Paid & Balance Payment
+      const advancePaid = parseFloat(advancePaidField.value) || 0;
+      const balancePayment = grandTotal - advancePaid;
+      if (balancePaymentField) {
+        balancePaymentField.value = balancePayment.toFixed(2);
+      }
+
+      // Amount in Words translation
+      if (wordsField) {
+        wordsField.value = convertNumberToWords(grandTotal);
+      }
+
+      // 5. Render dynamic preview
+      renderInvoicePreview();
+    }
+
+    // Render Invoice Preview Sheet (exactly 1 page, no break)
+    function renderInvoicePreview() {
+      const invoicePreview = document.getElementById('invoicePreview');
+      if (!invoicePreview) return;
+      invoicePreview.innerHTML = '';
+
+      const invoiceNum = invoiceNumInput.value || '—';
+      const invoiceDate = invoiceDateInput.value || '—';
+      const serviceType = serviceTypeSelect.value || '—';
+      const technician = techNameInput.value || '—';
+      const custName = custNameInput.value || '—';
+      const custMobile = custMobileInput.value || '—';
+      const custAddress = custAddressInput.value || '—';
+      const acUnits = acUnitsInput.value || '0';
+      const acType = acTypeSelect.value || '—';
+      const serviceDesc = serviceDescInput.value || '—';
+
+      // 1. Collect all items
+      const tableItems = [];
+
+      // Add service charges if > 0
+      const charges = [
+        { label: 'AC Maintenance Services', val: parseFloat(chargeMaintInput.value) || 0 },
+        { label: 'AC Gas Filling Services', val: parseFloat(chargeGasInput.value) || 0 },
+        { label: 'AC Professional Installation', val: parseFloat(chargeInstInput.value) || 0 },
+        { label: 'AC Inspection & Repair Charge', val: parseFloat(chargeRepairInput.value) || 0 }
+      ];
+
+      charges.forEach(c => {
+        if (c.val > 0) {
+          tableItems.push({
+            description: c.label,
+            details: 'N/A',
+            qty: 1,
+            rate: c.val,
+            amount: c.val
+          });
+        }
+      });
+
+      // Add replacement parts
+      partsList.forEach(item => {
+        if (item && item.name) {
+          const details = (item.brand || item.model)
+            ? `${item.brand} ${item.model}`.trim()
+            : '—';
+          tableItems.push({
+            description: `${item.name} (${item.unit})`,
+            details: details,
+            qty: item.qty,
+            rate: item.price,
+            amount: item.total
+          });
+        }
+      });
+
+      // Calculate Subtotal, Grand Total, Advance Paid, Balance Payment
+      const subtotal = parseFloat(subtotalField.value) || 0;
+      const grandTotal = parseFloat(grandTotalField.value) || 0;
+      const advancePaid = parseFloat(advancePaidField.value) || 0;
+      const balancePayment = grandTotal - advancePaid;
+
+      const pageSheet = document.createElement('div');
+      pageSheet.className = 'invoice-sheet';
+
+      // Header Html
+      const headerHtml = `
+        <div class="invoice-header d-flex justify-content-between align-items-center">
+          <div>
+            <div class="invoice-logo-title">
+              <i class="fa-solid fa-snowflake text-accent"></i> Ragul <span>Raja</span>
+            </div>
+            <div class="small font-weight-bold text-uppercase" style="letter-spacing: 1px;">Cooling Systems</div>
+          </div>
+          <div class="invoice-title-badge">INVOICE</div>
+        </div>
+        <!-- Details Section -->
+        <div class="invoice-details-grid">
+          <div>
+            <div class="invoice-section-title">Invoice Details</div>
+            <table class="w-100 small">
+              <tr>
+                <td class="text-muted" style="width: 100px;">Invoice No:</td>
+                <td class="font-weight-bold">${invoiceNum}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Date:</td>
+                <td>${invoiceDate}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Service Type:</td>
+                <td>${serviceType}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Technician:</td>
+                <td>${technician}</td>
+              </tr>
+            </table>
+          </div>
+          <div>
+            <div class="invoice-section-title">Service Center</div>
+            <table class="w-100 small">
+              <tr><td class="font-weight-bold">Ragul Raja Cooling Systems</td></tr>
+              <tr><td>Periyar Silai, Bazar Street</td></tr>
+              <tr><td>Dharmapuri - 636701, Tamil Nadu</td></tr>
+              <tr><td>Phone: +91 93613 26336</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="invoice-details-grid">
+          <div class="col-12" style="grid-column: span 2;">
+            <div class="invoice-section-title">Billed To</div>
+            <table class="w-100 small">
+              <tr>
+                <td class="text-muted" style="width: 100px;">Customer:</td>
+                <td class="font-weight-bold">${custName}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Mobile:</td>
+                <td>${custMobile}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Address:</td>
+                <td>${custAddress}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">AC Info:</td>
+                <td><span>${acUnits}</span> x <span>${acType}</span></td>
+              </tr>
+              <tr>
+                <td class="text-muted">Description:</td>
+                <td>${serviceDesc}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Item rows
+      let tableRowsHtml = '';
+      if (tableItems.length === 0) {
+        tableRowsHtml = `
+          <tr>
+            <td colspan="5" class="text-center text-muted">No charges added yet. Save your invoice to load.</td>
+          </tr>
+        `;
+      } else {
+        tableItems.forEach(item => {
+          tableRowsHtml += `
+            <tr>
+              <td>${item.description}</td>
+              <td>${item.details}</td>
+              <td class="text-center">${item.qty}</td>
+              <td class="text-end">₹${item.rate.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              <td class="text-end">₹${item.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+            </tr>
+          `;
+        });
+      }
+
+      const tableHtml = `
+        <div class="invoice-section-title">Itemized Charges</div>
+        <table class="invoice-preview-table small">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Details (Brand/Model)</th>
+              <th class="text-center" style="width: 60px;">Qty</th>
+              <th class="text-end" style="width: 100px;">Rate (₹)</th>
+              <th class="text-end" style="width: 120px;">Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRowsHtml}
+          </tbody>
+        </table>
+      `;
+
+      // Summary & Footer Details
+      const footerHtml = `
+        <!-- Amount in Words -->
+        <div class="amount-in-words-section mb-3 p-2 bg-light rounded small" style="border: 1px dashed #cbd5e0; font-size: 0.82rem;">
+          <strong>Amount in Words:</strong> <span class="text-uppercase" style="font-weight: 600;">${convertNumberToWords(grandTotal)}</span>
+        </div>
+
+        <!-- Summary & QR Section -->
+        <div class="invoice-summary-grid">
+          <!-- Left side: Google Review QR -->
+          <div>
+            <!-- QR Code Image -->
+            <div class="invoice-payment-qr" style="display: inline-block;">
+              <span class="small font-weight-bold mb-1" style="font-size: 0.72rem; color: #0F4C81; display: block;">Review Us on Google</span>
+              <img id="reviewQrImg" src="Images/QR.png" alt="Google Review QR" style="width: 90px; height: 90px; object-fit: contain;">
+            </div>
+          </div>
+
+          <!-- Right side: Calculation Breakdown -->
+          <div>
+            <table class="invoice-totals-table small">
+              <tr>
+                <td class="text-muted">Subtotal:</td>
+                <td class="text-end">₹${subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              </tr>
+              <tr class="grand-total-row">
+                <td class="font-weight-bold">Grand Total:</td>
+                <td class="text-end font-weight-bold">₹${grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              </tr>
+              ${advancePaid > 0 ? `
+              <tr>
+                <td class="text-muted font-weight-bold">Advance Paid:</td>
+                <td class="text-end font-weight-bold text-success">₹${advancePaid.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              </tr>
+              <tr>
+                <td class="text-danger font-weight-bold">Balance Payment:</td>
+                <td class="text-end font-weight-bold text-danger">₹${balancePayment.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              </tr>
+              ` : ''}
+            </table>
+          </div>
+        </div>
+
+        <!-- Signatures -->
+        <div class="invoice-signature-section">
+          <div></div>
+          <div></div>
+          <div class="signature-box" style="position: relative;">
+            <!-- Official Company Stamp (SVG) -->
+            <div class="invoice-stamp-container" style="position: absolute; top: -65px; left: 50%; transform: translateX(-50%) rotate(-12deg); opacity: 0.7; pointer-events: none; z-index: 1;">
+              <svg width="85" height="85" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="#0F4C81" stroke-width="2" />
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#0F4C81" stroke-width="0.75" />
+                <path id="topTextPath" d="M 15 50 A 35 35 0 0 1 85 50" fill="none" />
+                <path id="bottomTextPath" d="M 85 50 A 35 35 0 0 1 15 50" fill="none" />
+                <text font-family="Poppins, sans-serif" font-size="6.2" font-weight="800" fill="#0F4C81">
+                  <textPath href="#topTextPath" startOffset="50%" text-anchor="middle">RAGUL RAJA COOLING SYSTEMS</textPath>
+                </text>
+                <text font-family="Poppins, sans-serif" font-size="6.5" font-weight="800" fill="#0F4C81">
+                  <textPath href="#bottomTextPath" startOffset="50%" text-anchor="middle">DHARMAPURI</textPath>
+                </text>
+                <circle cx="50" cy="50" r="28" fill="none" stroke="#0F4C81" stroke-width="1.5" />
+                <text x="50" y="47" font-family="Poppins, sans-serif" font-size="13" font-weight="900" fill="#0F4C81" text-anchor="middle">PAID</text>
+                <text x="50" y="58" font-family="Poppins, sans-serif" font-size="5" font-weight="700" fill="#0F4C81" text-anchor="middle">DATE: ${invoiceDate ? invoiceDate.split('-').reverse().join('/') : '__/__/____'}</text>
+                <text x="23" y="52" font-family="Poppins, sans-serif" font-size="7" fill="#0F4C81" text-anchor="middle">★</text>
+                <text x="77" y="52" font-family="Poppins, sans-serif" font-size="7" fill="#0F4C81" text-anchor="middle">★</text>
+              </svg>
+            </div>
+            <div class="font-weight-bold text-dark text-truncate" style="max-width: 150px; margin: 0 auto; position: relative; z-index: 2;">${technician}</div>
+            <div class="text-muted small" style="font-size: 0.72rem; font-weight: 500; position: relative; z-index: 2;">Authorized Signature</div>
+          </div>
+        </div>
+
+        <!-- Footer Message -->
+        <div class="invoice-footer-message">
+          Thank you for choosing Ragul Raja Cooling Systems! For support, contact us at +91 9361326336.
+        </div>
+      `;
+
+      pageSheet.innerHTML = headerHtml + tableHtml + footerHtml;
+      invoicePreview.appendChild(pageSheet);
+    }
+
+    // Submit Billing details and save invoice
+    billingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Validation Checks for Customer Name, Mobile and Address
+      const nameVal = custNameInput.value.trim();
+      const mobileVal = custMobileInput.value.trim();
+      const addressVal = custAddressInput.value.trim();
+
+      if (nameVal.length < 3) {
+        alert('Please enter a valid Customer Name (minimum 3 characters).');
+        custNameInput.focus();
+        return;
+      }
+
+      if (addressVal.length < 5) {
+        alert('Please enter a complete Billing Address (minimum 5 characters).');
+        custAddressInput.focus();
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(mobileVal)) {
+        alert('Please enter a valid 10-digit Mobile Number.');
+        custMobileInput.focus();
+        return;
+      }
+
+      // Build invoice object
+      const invoiceData = {
+        number: invoiceNumInput.value,
+        date: invoiceDateInput.value,
+        name: nameVal,
+        mobile: mobileVal,
+        address: addressVal,
+        technician: techNameInput.value,
+        serviceType: serviceTypeSelect.value,
+        acType: acTypeSelect.value,
+        acUnits: parseInt(acUnitsInput.value, 10),
+        serviceDesc: serviceDescInput.value,
+        charges: {
+          maintenance: parseFloat(chargeMaintInput.value) || 0,
+          gas: parseFloat(chargeGasInput.value) || 0,
+          installation: parseFloat(chargeInstInput.value) || 0,
+          repair: parseFloat(chargeRepairInput.value) || 0
+        },
+        parts: partsList.filter(item => item !== null && item.name !== ''),
+        subtotal: parseFloat(subtotalField.value) || 0,
+        gstPercent: 0,
+        gstAmt: 0,
+        discount: 0,
+        grandTotal: parseFloat(grandTotalField.value) || 0,
+        advancePaid: parseFloat(advancePaidField.value) || 0,
+        balancePayment: (parseFloat(grandTotalField.value) || 0) - (parseFloat(advancePaidField.value) || 0)
+      };
+
+      // Check if updating or adding new
+      const matchIdx = invoices.findIndex(inv => inv.number === invoiceData.number);
+      if (matchIdx !== -1) {
+        invoices[matchIdx] = invoiceData;
+      } else {
+        invoices.push(invoiceData);
+      }
+
+      // Save database
+      localStorage.setItem('rrcs_invoices', JSON.stringify(invoices));
+      currentInvoice = invoiceData;
+
+      // Update Preview Sheet
+      renderInvoicePreview();
+
+      // Enable actions
+      downloadPdfBtn.disabled = false;
+      printInvoiceBtn.disabled = false;
+      whatsappShareBtn.disabled = false;
+
+      // Render History list
+      renderHistory();
+
+      alert(`Invoice ${invoiceData.number} Saved Successfully!`);
+    });
+
+    // Render Invoices Database Table
+    function renderHistory() {
+      historyTableBody.innerHTML = '';
+
+      const searchMobile = searchMobileInput.value.trim();
+      let filtered = invoices;
+
+      if (searchMobile) {
+        filtered = invoices.filter(inv => inv.mobile.includes(searchMobile));
+      }
+
+      if (filtered.length === 0) {
+        historyTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center text-muted">No saved invoices matching search criteria.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      // Sort invoices by date and suffix descending
+      filtered.sort((a, b) => b.number.localeCompare(a.number));
+
+      filtered.forEach(inv => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${inv.number}</strong></td>
+          <td>${inv.date}</td>
+          <td>${inv.name}</td>
+          <td>${inv.mobile}</td>
+          <td>${inv.serviceType}</td>
+          <td>₹${inv.grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+          <td>
+            <div class="d-flex gap-1 justify-content-center">
+              <button class="btn btn-sm btn-info text-white load-inv-btn" data-number="${inv.number}">
+                <i class="fa-solid fa-folder-open"></i> Load
+              </button>
+              <button class="btn btn-sm btn-danger delete-inv-btn" data-number="${inv.number}">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </div>
+          </td>
+        `;
+        historyTableBody.appendChild(tr);
+      });
+
+      // Attach button clicks
+      historyTableBody.querySelectorAll('.load-inv-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          loadInvoice(e.target.dataset.number);
+        });
+      });
+      historyTableBody.querySelectorAll('.delete-inv-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          deleteInvoice(e.target.dataset.number);
+        });
+      });
+    }
+
+    // Search input filters history
+    searchMobileInput.addEventListener('keyup', renderHistory);
+
+    // Load Invoice from history
+    function loadInvoice(number) {
+      const inv = invoices.find(i => i.number === number);
+      if (!inv) return;
+
+      currentInvoice = inv;
+
+      // Populate Form Fields
+      custNameInput.value = inv.name;
+      custMobileInput.value = inv.mobile;
+      custAddressInput.value = inv.address;
+      invoiceNumInput.value = inv.number;
+      invoiceDateInput.value = inv.date;
+      techNameInput.value = inv.technician;
+
+      serviceTypeSelect.value = inv.serviceType;
+      acTypeSelect.value = inv.acType;
+      acUnitsInput.value = inv.acUnits;
+      serviceDescInput.value = inv.serviceDesc || '';
+
+      chargeMaintInput.value = inv.charges.maintenance;
+      chargeGasInput.value = inv.charges.gas;
+      chargeInstInput.value = inv.charges.installation;
+      chargeRepairInput.value = inv.charges.repair;
+
+      advancePaidField.value = inv.advancePaid !== undefined ? inv.advancePaid : (inv.paid !== undefined ? inv.paid : 0);
+      if (balancePaymentField) {
+        balancePaymentField.value = (inv.balancePayment !== undefined ? inv.balancePayment : (inv.grandTotal - (inv.advancePaid || inv.paid || 0))).toFixed(2);
+      }
+
+      // Render parts input table rows
+      partsTableBody.innerHTML = '';
+      partsList = [];
+
+      inv.parts.forEach(p => {
+        const index = partsList.length;
+        partsList.push(p);
+
+        const row = document.createElement('tr');
+        row.id = `partRow-${index}`;
+        row.innerHTML = `
+          <td><input type="text" list="partsDatalist" class="form-control form-control-sm part-name" data-index="${index}" value="${p.name}"></td>
+          <td><input type="text" class="form-control form-control-sm part-brand" data-index="${index}" value="${p.brand}"></td>
+          <td><input type="text" class="form-control form-control-sm part-model" data-index="${index}" value="${p.model}"></td>
+          <td><input type="number" class="form-control form-control-sm part-qty" data-index="${index}" value="${p.qty}" min="1" style="width: 70px;"></td>
+          <td>
+            <select class="form-select form-select-sm part-unit" data-index="${index}">
+              <option value="Nos" ${p.unit === 'Nos' ? 'selected' : ''}>Nos</option>
+              <option value="Mtr" ${p.unit === 'Mtr' ? 'selected' : ''}>Mtr</option>
+              <option value="Kg" ${p.unit === 'Kg' ? 'selected' : ''}>Kg</option>
+              <option value="Set" ${p.unit === 'Set' ? 'selected' : ''}>Set</option>
+              <option value="Roll" ${p.unit === 'Roll' ? 'selected' : ''}>Roll</option>
+            </select>
+          </td>
+          <td><input type="number" class="form-control form-control-sm part-price" data-index="${index}" value="${p.price}" min="0" style="width: 100px;"></td>
+          <td><input type="number" class="form-control form-control-sm bg-light part-total" id="partTotal-${index}" readonly value="${p.total.toFixed(2)}" style="width: 100px;"></td>
+          <td>
+            <button type="button" class="btn btn-sm btn-outline-danger remove-row-btn" data-index="${index}">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        `;
+        partsTableBody.appendChild(row);
+
+        // Attach listeners
+        row.querySelectorAll('input, select').forEach(el => {
+          el.addEventListener('input', (e) => {
+            updatePartRowData(e.target);
+          });
+        });
+        row.querySelector('.remove-row-btn').addEventListener('click', (e) => {
+          removePartRow(parseInt(e.currentTarget.dataset.index, 10));
+        });
+      });
+
+      // Recalculate and update preview
+      calculateInvoice();
+
+      // Enable actions
+      downloadPdfBtn.disabled = false;
+      printInvoiceBtn.disabled = false;
+      whatsappShareBtn.disabled = false;
+
+      // Scroll to top of preview section on desktop
+      if (window.innerWidth > 991) {
+        document.getElementById('invoicePreview').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Delete Invoice from history list
+    function deleteInvoice(number) {
+      if (!confirm(`Are you sure you want to delete invoice ${number}?`)) return;
+
+      invoices = invoices.filter(i => i.number !== number);
+      localStorage.setItem('rrcs_invoices', JSON.stringify(invoices));
+
+      // Reset if deleted the currently loaded one
+      if (currentInvoice && currentInvoice.number === number) {
+        resetForm();
+      }
+
+      renderHistory();
+    }
+
+    // Form Reset operation
+    resetFormBtn.addEventListener('click', resetForm);
+
+    function resetForm() {
+      billingForm.reset();
+
+      // Clear parts
+      partsTableBody.innerHTML = '';
+      partsList = [];
+      addPartRow();
+
+      // Generate invoice number
+      const today = new Date().toISOString().split('T')[0];
+      invoiceDateInput.value = today;
+      generateInvoiceNumber();
+
+      // Reset invoice object
+      currentInvoice = null;
+
+      // Calculations reset and update preview
+      calculateInvoice();
+
+      // Disable actions
+      downloadPdfBtn.disabled = true;
+      printInvoiceBtn.disabled = true;
+      whatsappShareBtn.disabled = true;
+    }
+
+    // EXPORT DATABASE TO CSV EXCEL
+    exportExcelBtn.addEventListener('click', () => {
+      if (invoices.length === 0) {
+        alert('No invoices in history database to export!');
+        return;
+      }
+
+      let csvContent = 'data:text/csv;charset=utf-8,';
+
+      // Header row
+      csvContent += 'Invoice Number,Invoice Date,Customer Name,Mobile Number,Customer Address,Service Type,AC Type,AC Units,Technician,Subtotal (INR),Grand Total (INR),Advance Paid (INR),Balance Payment (INR)\n';
+
+      invoices.forEach(inv => {
+        const addressCleaned = inv.address.replace(/"/g, '""').replace(/\n/g, ' ');
+        const nameCleaned = inv.name.replace(/"/g, '""');
+        const descCleaned = (inv.serviceDesc || '').replace(/"/g, '""').replace(/\n/g, ' ');
+        const advPaid = inv.advancePaid !== undefined ? inv.advancePaid : (inv.paid || 0);
+        const balPay = inv.balancePayment !== undefined ? inv.balancePayment : (inv.grandTotal - advPaid);
+
+        csvContent += `"${inv.number}","${inv.date}","${nameCleaned}","${inv.mobile}","${addressCleaned}","${inv.serviceType}","${inv.acType}",${inv.acUnits},"${inv.technician}",${inv.subtotal},${inv.grandTotal},${advPaid},${balPay}\n`;
+      });
+
+      // Trigger file download
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `RRCS_Invoices_History_${new Date().toISOString().split('T')[0]}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // PRINT WINDOW DIALOG
+    printInvoiceBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    // WHATSAPP SHARE DEEP LINK INTERFACE
+    whatsappShareBtn.addEventListener('click', async () => {
+      if (!currentInvoice) return;
+
+      const textMessage = `Dear ${currentInvoice.name}, Your service invoice from Ragul Raja Cooling Systems is attached. Invoice No: ${currentInvoice.number}, Amount: ₹${currentInvoice.grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}. Thank you!`;
+
+      const doc = buildPdfDocument();
+      if (!doc) return;
+
+      const pdfBlob = doc.output('blob');
+      const pdfFile = new File([pdfBlob], `Invoice_${currentInvoice.number}.pdf`, { type: 'application/pdf' });
+
+      // Check if Web Share API is available for file sharing
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+          await navigator.share({
+            files: [pdfFile],
+            title: `Invoice ${currentInvoice.number}`,
+            text: textMessage
+          });
+        } catch (err) {
+          console.log("Sharing cancelled or failed:", err);
+          // Fallback to text link if sharing fails or is cancelled
+          openWhatsAppText(textMessage);
+        }
+      } else {
+        // Fallback for browsers that don't support file sharing (e.g. desktop)
+        doc.save(`Invoice_${currentInvoice.number}.pdf`);
+        alert("Direct PDF file sharing is not supported by your browser. The invoice PDF has been downloaded automatically. You can attach it manually in the WhatsApp window opening next.");
+        openWhatsAppText(textMessage);
+      }
+    });
+
+    function openWhatsAppText(textMessage) {
+      const encodedMsg = encodeURIComponent(textMessage);
+      const waUrl = `https://wa.me/91${currentInvoice.mobile}?text=${encodedMsg}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // jsPDF GENERATION ENGINE
+    downloadPdfBtn.addEventListener('click', generatePdfDocument);
+
+    function generatePdfDocument() {
+      const doc = buildPdfDocument();
+      if (doc) {
+        doc.save(`Invoice_${currentInvoice.number}.pdf`);
+      }
+    }
+
+    function buildPdfDocument() {
+      if (!currentInvoice) return null;
+
+      const { jsPDF } = window.jspdf;
+      // Dimensions of A4 in points: 595 x 842
+      const doc = new jsPDF('p', 'pt', 'a4');
+
+      const primaryColor = [15, 76, 129];
+      const accentColor = [255, 107, 0];
+      const textColor = [26, 32, 44];
+      const lightGray = [247, 250, 252];
+
+      // Document font
+      doc.setFont('Helvetica', 'normal');
+
+      // Gather items for table
+      const pdfItems = [];
+      const charges = [
+        { label: 'AC Maintenance Services', val: currentInvoice.charges.maintenance },
+        { label: 'AC Gas Filling Services', val: currentInvoice.charges.gas },
+        { label: 'AC Professional Installation', val: currentInvoice.charges.installation },
+        { label: 'AC Inspection & Repair Charge', val: currentInvoice.charges.repair }
+      ];
+
+      charges.forEach(c => {
+        if (c.val > 0) {
+          pdfItems.push({
+            desc: c.label,
+            details: 'N/A',
+            qty: '1',
+            rate: c.val,
+            amt: c.val
+          });
+        }
+      });
+
+      currentInvoice.parts.forEach(item => {
+        const details = (item.brand || item.model)
+          ? `${item.brand} ${item.model}`.trim()
+          : '—';
+        pdfItems.push({
+          desc: `${item.name} (${item.unit})`,
+          details: details,
+          qty: item.qty.toString(),
+          rate: item.price,
+          amt: item.total
+        });
+      });
+
+      const tableHeaders = [['Description', 'Details (Brand/Model)', 'Qty', 'Rate', 'Amount']];
+
+      // Top Banner line
+      doc.setFillColor(...primaryColor);
+      doc.rect(0, 0, 595, 20, 'F');
+
+      // 1. Company Logo / Header
+      doc.setFont('Helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.setTextColor(...primaryColor);
+      doc.text('Ragul Raja', 40, 55);
+
+      doc.setFontSize(7);
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...accentColor);
+      doc.text('COOLING SYSTEMS', 40, 65);
+
+      // INVOICE text Badge
+      doc.setFillColor(235, 248, 255);
+      doc.rect(420, 35, 135, 32, 'F');
+      doc.setDrawColor(190, 227, 248);
+      doc.rect(420, 35, 135, 32, 'D');
+      doc.setFontSize(14);
+      doc.setTextColor(...primaryColor);
+      doc.text('INVOICE', 455, 56);
+
+      // 2. Invoice Details Grid (Service Center details and Invoice Details)
+      doc.setDrawColor(226, 232, 240);
+      doc.setLineWidth(1.5);
+      doc.line(40, 80, 555, 80);
+
+      // Row 1
+      doc.setFontSize(9);
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...primaryColor);
+      doc.text('INVOICE DETAILS', 40, 100);
+      doc.text('SERVICE CENTER', 320, 100);
+
+      doc.setLineWidth(0.5);
+      doc.setDrawColor(203, 213, 224);
+      doc.line(40, 105, 270, 105);
+      doc.line(320, 105, 555, 105);
+
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(...textColor);
+
+      // Left Details
+      doc.text(`Invoice No: ${currentInvoice.number}`, 40, 120);
+      doc.text(`Invoice Date: ${currentInvoice.date}`, 40, 134);
+      doc.text(`Service Type: ${currentInvoice.serviceType}`, 40, 148);
+      doc.text(`Technician: ${currentInvoice.technician}`, 40, 162);
+
+      // Right Details
+      doc.text('Ragul Raja Cooling Systems', 320, 120);
+      doc.text('Periyar Silai, Bazar Street', 320, 134);
+      doc.text('Dharmapuri - 636701, Tamil Nadu', 320, 148);
+      doc.text('Phone: +91 93613 26336', 320, 162);
+
+      // 3. Customer Billing Info Section
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...primaryColor);
+      doc.text('BILLED TO', 40, 190);
+      doc.line(40, 195, 555, 195);
+
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(...textColor);
+      doc.text(`Customer Name: ${currentInvoice.name}`, 40, 210);
+      doc.text(`Mobile Number: ${currentInvoice.mobile}`, 40, 224);
+      doc.text(`Billing Address: ${currentInvoice.address}`, 40, 238);
+      doc.text(`AC Information: ${currentInvoice.acUnits} Unit(s) - ${currentInvoice.acType}`, 40, 252);
+
+      const desc = currentInvoice.serviceDesc ? currentInvoice.serviceDesc : 'N/A';
+      doc.text(`Service Description: ${desc}`, 40, 266);
+
+      // Table calculation and draw
+      const pageRows = [];
+      if (pdfItems.length === 0) {
+        pageRows.push(['No charges added yet.', '—', '—', '—', '—']);
+      } else {
+        pdfItems.forEach(item => {
+          pageRows.push([
+            item.desc,
+            item.details,
+            item.qty,
+            `Rs. ${item.rate.toFixed(2)}`,
+            `Rs. ${item.amt.toFixed(2)}`
+          ]);
+        });
+      }
+
+      doc.autoTable({
+        head: tableHeaders,
+        body: pageRows,
+        startY: 285,
+        margin: { left: 40, right: 40 },
+        theme: 'striped',
+        headStyles: {
+          fillColor: primaryColor,
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          fontSize: 9
+        },
+        bodyStyles: {
+          fontSize: 8.5,
+          textColor: textColor
+        },
+        columnStyles: {
+          0: { width: 170 },
+          1: { width: 130 },
+          2: { width: 40, halign: 'center' },
+          3: { width: 85, halign: 'right' },
+          4: { width: 90, halign: 'right' }
+        }
+      });
+
+      // 5. Final calculations or footer on pages
+      let finalY = doc.lastAutoTable.finalY + 15;
+
+      // Ensure footer content fits on the page (A4 height is 842pt)
+      if (finalY > 640) {
+        finalY = 640; // Pin it to the bottom to make sure it fits
+      }
+
+      // Left Column elements: QR Code Image & Stamp
+      const qrImg = document.getElementById('reviewQrImg');
+      if (qrImg) {
+        doc.addImage(qrImg, 'PNG', 40, finalY, 80, 80);
+      } else {
+        doc.addImage('Images/QR.png', 'PNG', 40, finalY, 80, 80);
+      }
+      doc.setFontSize(7.5);
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...primaryColor);
+      doc.text('Review Us on Google', 80, finalY + 90, { align: 'center' });
+
+      // Drawing official company stamp symbol next to QR
+      const stampX = 480;
+      const stampY = sigY - 25;
+      const stampColor = [15, 76, 129];
+      doc.setDrawColor(...stampColor);
+      doc.setTextColor(...stampColor);
+
+      // Outer border circle
+      doc.setLineWidth(1.5);
+      doc.circle(stampX, stampY, 28);
+      // Inner border circle
+      doc.setLineWidth(0.5);
+      doc.circle(stampX, stampY, 25);
+      // Center circle
+      doc.circle(stampX, stampY, 16);
+
+      // Central PAID text
+      doc.setFontSize(8.5);
+      doc.setFont('Helvetica', 'bold');
+      doc.text('PAID', stampX, stampY - 1, { align: 'center' });
+
+      // Date placeholder or actual date
+      doc.setFontSize(4.5);
+      doc.setFont('Helvetica', 'bold');
+      const stampDate = currentInvoice.date ? currentInvoice.date.split('-').reverse().join('/') : '__/__/____';
+      doc.text(`DATE: ${stampDate}`, stampX, stampY + 6, { align: 'center' });
+
+      // Circular text simulation
+      doc.setFontSize(4);
+      doc.text('RAGUL RAJA COOLING SYSTEMS', stampX, stampY - 19, { align: 'center' });
+      doc.text('DHARMAPURI', stampX, stampY + 19, { align: 'center' });
+
+      // Small star / divider dots
+      doc.setFontSize(5);
+      doc.text('*', stampX - 20, stampY, { align: 'center' });
+      doc.text('*', stampX + 20, stampY, { align: 'center' });
+
+      // Right Column calculations summary table
+      doc.setFontSize(9);
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(...textColor);
+
+      let calcY = finalY;
+      const rightColX = 380;
+      const rightColValX = 555;
+
+      doc.text('Subtotal:', rightColX, calcY);
+      doc.text(`Rs. ${currentInvoice.subtotal.toFixed(2)}`, rightColValX, calcY, { align: 'right' });
+      calcY += 14;
+
+      doc.setDrawColor(203, 213, 224);
+      doc.setLineWidth(1);
+      doc.line(rightColX, calcY - 8, rightColValX, calcY - 8);
+
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...primaryColor);
+      doc.text('Grand Total:', rightColX, calcY);
+      doc.text(`Rs. ${currentInvoice.grandTotal.toFixed(2)}`, rightColValX, calcY, { align: 'right' });
+      calcY += 16;
+
+      doc.line(rightColX, calcY - 8, rightColValX, calcY - 8);
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(...textColor);
+
+      const advPaid = currentInvoice.advancePaid || 0;
+      if (advPaid > 0) {
+        doc.text('Advance Paid:', rightColX, calcY);
+        doc.text(`Rs. ${advPaid.toFixed(2)}`, rightColValX, calcY, { align: 'right' });
+        calcY += 14;
+
+        const balPayment = currentInvoice.balancePayment !== undefined ? currentInvoice.balancePayment : (currentInvoice.grandTotal - advPaid);
+        doc.setFont('Helvetica', 'bold');
+        doc.setTextColor(...(balPayment > 0 ? [220, 20, 60] : textColor));
+        doc.text('Balance Payment:', rightColX, calcY);
+        doc.text(`Rs. ${balPayment.toFixed(2)}`, rightColValX, calcY, { align: 'right' });
+        calcY += 14;
+        doc.setFont('Helvetica', 'normal');
+        doc.setTextColor(...textColor);
+      }
+
+      // Amount in Words below calculations/QR
+      const wordsY = finalY + 105;
+      doc.setFontSize(8);
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...primaryColor);
+      doc.text('Amount in Words:', 40, wordsY);
+      
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(...textColor);
+      const wordsText = convertNumberToWords(currentInvoice.grandTotal).toUpperCase();
+      doc.text(wordsText, 125, wordsY);
+
+      // Signatures blocks
+      const sigY = finalY + 125;
+      doc.setDrawColor(203, 213, 224);
+      doc.setLineWidth(0.75);
+      doc.line(405, sigY, 555, sigY);
+
+      doc.setFontSize(8.5);
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...textColor);
+      doc.text(currentInvoice.technician || '—', 480, sigY + 12, { align: 'center' });
+      doc.setFontSize(7);
+      doc.setFont('Helvetica', 'normal');
+      doc.text('Authorized Signature', 480, sigY + 22, { align: 'center' });
+
+      // Thank you footer Message
+      doc.setFontSize(8);
+      doc.setFont('Helvetica', 'bold');
+      doc.setTextColor(...primaryColor);
+      doc.text('Thank you for choosing Ragul Raja Cooling Systems!', 297, sigY + 35, { align: 'center' });
+      doc.setFontSize(7);
+      doc.setFont('Helvetica', 'normal');
+      doc.setTextColor(...textColor);
+      doc.text('For service queries or support, contact +91 93613 26336.', 297, sigY + 45, { align: 'center' });
+
+      return doc;
+    }
+  </script>
+</body>
+
+</html>
